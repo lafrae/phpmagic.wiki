@@ -27,7 +27,7 @@ class Individuo
 
 ## Definição do Schema
 
-Como Magic funciona em conjunto com uma implementação do ValidorContract, é necessário que seja definido um schema de modo a que seja possível validar e/ou formatar os valores a serem atribuídos conforme a necessidade. 
+Como Magic funciona em conjunto com uma implementação do ValidorContract, é necessário que seja definido um schema de modo a proporcionar a correta validação e/ou formatação dos valores a serem atribuídos. 
 
 O schema utilizado pelo mecanismo Magic de atribuição possuí algumas modificações em relação ao schema padrão utilizado pelo mecanismo de validação. 
 
