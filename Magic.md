@@ -25,3 +25,17 @@ class Individuo
 
 ```
 
+## Definição do Schema
+
+Como Magic funciona em conjunto com uma implementação do ValidorContract, é necessário que seja definido um schema de modo a que seja possível validar e/ou formatar os valores a serem atribuídos conforme a necessidade. 
+
+Esse schema possuí algumas modificações em relação ao schema padrão utilizado pelo mecanismo de validação, como demonstrado a seguir: 
+
+```
+{
+   "name": "sPrimeiroNome",
+   "property": "primeiroNome",
+   "type": "string",
+}
+```
+Considerando seu funcionamento básico, a entrada _property_ assumirá o papel do nome da propriedade que será atribuída com o valor validado segundo o tipo esperado na entrada _type_.
