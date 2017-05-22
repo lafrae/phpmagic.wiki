@@ -1,12 +1,12 @@
 # Magic
 
-Magic é um mecanismo _Helper_ de validação/formatação e atribuição automática de propriedades utilizando os métodos mágicos __set e __get nativos da linguagem php.
+Magic é um mecanismo _Helper_ de validação/formatação e atribuição automática de propriedades utilizando os métodos mágicos __set e __get nativos da linguagem php em conjunto com a implementação do ValidadorContract.
 
 ## Como utilizar?
 
-A classe Magic foi construída seguindo o conceito de [Traits](http://php.net/manual/pt_BR/language.oop5.traits.php), que, resumidamente, caracterizam-se como estruturas de código que podem ser utilizadas simultaneamente, de forma individual, por múltiplas classes.
+A classe Magic foi construída seguindo o conceito de [Traits](http://php.net/manual/pt_BR/language.oop5.traits.php), qual declara estruturas de código que podem ser utilizadas simultaneamente, de forma individual, por múltiplas classes.
 
-Para utilizá-la, bata declarar a sua utilização dentro de uma determinada classe qual demanda a atribuição de propriedades.
+Para incorporá-la, bata declarar a sua utilização dentro de uma classe qual demande a atribuição de propriedades.
 
 ```
 namespace Solis\PhpMagic\Sample\Pessoas;
