@@ -46,3 +46,33 @@ O schema utilizado pelo mecanismo Magic de atribuição possuí algumas modifica
 A entrada _property_ assume o papel do nome da propriedade da respectiva classe qual receberá o valor validado conforme o tipo declarado na entrada _type_.
 
 Uma classe que declará a utilização da trait Magic deverá ter um schema vinculado a si em uma propriedade de nome $schema. 
+
+```
+/**
+ * Class Individuo
+ *
+ * @package Sample\PhpMagic\Pessoas
+ */
+class Individuo
+{
+   use Magic;
+
+    /**
+     * @var array
+     */
+    protected $schema = [     
+         "name"     => "sPrimeiroNome",
+         "property" => "primeiroNome",
+         "type"     => "string",
+         "format"   => [
+              [
+                "function" => "uppercase"
+              ] 
+    ];
+
+    /**
+     * @var string
+     */
+    protected $primeiroNome;
+}
+```
