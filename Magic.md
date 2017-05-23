@@ -109,6 +109,8 @@ Se o valor da entrada "name" for igual ao nome de uma propriedade existente na c
 
 ## Composição de objetos
 
+### Atribuição de apenas um valor
+
 Em projetos orientados a objetos, é comum a aplicação do conceito de [composição](https://en.wikipedia.org/wiki/Object_composition) de modo a combinar objetos simples e/ou tipos de dados em estruturas mais complexas.
 
 A definição do schema prevê a atribuição de objetos a propriedades de uma classe.
