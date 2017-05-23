@@ -6,7 +6,7 @@ Magic é um mecanismo _Helper_ de validação, formatação e atribuição autom
 
 A classe Magic foi construída seguindo o conceito de [Traits](http://php.net/manual/pt_BR/language.oop5.traits.php), qual declara estruturas de código que podem ser utilizadas simultaneamente, de forma individual, por múltiplas classes.
 
-Para incorporá-la, bata declarar a sua utilização dentro de uma classe qual demande a atribuição de propriedades.
+Para incorporá-la, basta declarar a sua utilização dentro de uma classe qual demande a atribuição de propriedades.
 
 ```
 namespace Solis\PhpMagic\Sample\Pessoas;
@@ -43,4 +43,6 @@ O schema utilizado pelo mecanismo Magic de atribuição possuí algumas modifica
     ]
 }
 ```
-A entrada _property_ assume o papel do nome da propriedade da respectiva classe que receberá o valor validado conforme o tipo esperado na entrada _type_.
+A entrada _property_ assume o papel do nome da propriedade da respectiva classe qual receberá o valor validado conforme o tipo declarado na entrada _type_.
+
+Uma classe que declará a utilização da trait Magic deverá ter um schema vinculado a si em uma propriedade de nome $schema. 
