@@ -163,3 +163,5 @@ class Carro
     protected $roda;
 }
 ```
+
+No exemplo anterior, a classe Carro apresenta duas propriedades, $nome e $roda. A propriedade $nome é do tipo concreto string e é atribuída pelo comportamento padrão do Magic. 
