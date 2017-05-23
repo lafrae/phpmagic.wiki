@@ -149,11 +149,7 @@ class Carro
         ],
         [
             'name'     => 'sRoda',
-            'property' => 'roda',
-            'class'    => [
-                'class' => 'Solis\\PhpMagic\\Sample\\Veiculo\\Roda',
-                'name'  => 'sMarca'
-            ]
+            'property' => 'roda'
         ]
     ];
 
