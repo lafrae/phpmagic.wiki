@@ -87,7 +87,7 @@ $individuo = Individuo::make([
     'sPrimeiroNome' => 'Rafael',
 ]);
 ```
-A classe deve possuir um método que utilize o princípio de factory, recebendo o array de dados como parâmetro e utilizando o método _protected attach_ para fazer a atribuição dos dados. 
+A classe deve possuir um método que utilize o princípio de factory, recebendo o array de dados como parâmetro e utilizando o método _attach_ para fazer a atribuição dos dados. 
 
 ```
 /**
