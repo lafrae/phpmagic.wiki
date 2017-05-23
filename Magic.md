@@ -180,3 +180,11 @@ A propriedade $roda apresenta um comportamento diferente. Esta espera como valor
 ```
 
 A entrada class apresenta dois valores: _class_ representando o nome completo da classe a ser instanciada, e _name_ indicando a propriedade que será atribuída na classe instanciada com o valor fornecido. 
+
+Ao realizar a instancia da classe Veículo, segundo a especificação do schema, devem ser fornecidos as propriedades _sNome_ e _sRoda_.
+```
+$veiculo = Carro::make([
+   'sNome' => 'Kombi',
+   'sRoda' => 'Pirelli',
+]);
+```
