@@ -1,17 +1,17 @@
 # README
 
-## What is PhpMagic
-PhpMagic is a simple php class property validation engine.
+## O que é o PhpMagic
+PhpMagic é um simples mecanismo de validação de propriedades.
 
-## How To Install?
-This package was designed to be installed with composer dependency management tool.
+## Como instalar?
+Esse pacote foi desenvolvido de modo a ser instalado por meio da ferramente de gerenciamento de dependências composer.
 
 ```
 composer require solis/phpmagic
 ``` 
 
-## How To Use it?
-First, you need to define a schema, representing the properties and its expected types/formats. 
+## Como utilizar?
+Primeiramente é necessário definir um schema, representando as propriedades e seus respectivos tipo/formatações formatos. 
 
 ```
 $schema = [
@@ -32,7 +32,7 @@ $schema = [
 ];
 ```
 
-Require it with composer, instantiate a Validator class and validate a value for a property defined in the schema
+Em sequência, crie uma instancia da classe Validator e valide para uma propriedade definida no schema
 
 ```
 use Solis\PhpMagic\Classes\Validator;
@@ -46,4 +46,4 @@ try {
 }
 ```
 
-It validates and returns the value as especified in the schema, throwing a exception if the value is invalid.
+O Validator será responsável por validar e retornar o valor de acordo com o especificado no schema, lançando uma exceção casso o valor for inválido.
