@@ -272,3 +272,21 @@ class Roda {
     protected $polegada;
 }
 ```
+
+O objetivo é que, ao realizar-se uma instancia da classe Veiculo, as informações relacionadas a $marca e $polegada fosse imediatamente fornecidas e atribuídas a instância da classe Roda vinculada ao mesmo.
+
+Para atender a essa necessidade, uma modificação deve ser realizada na propriedade 'sRoda', declarada no schema da classe Carro. 
+
+```
+{
+    'name'     : 'sRoda',
+    'property' : 'roda',
+    'class'    : {
+       'class' : 'Solis\\PhpMagic\\Sample\\Veiculo\\Roda',
+       'name'  : {
+          'sMarca',
+          'sPolegada'
+       }
+    }
+}
+```
