@@ -106,3 +106,7 @@ public static function make($dados)
 ```
 
 Se o valor da entrada "name" for igual ao nome de uma propriedade existente na classe, o mecanismo Magic não será acionado, e o valor será atribuído diretamente a propriedade da instancia criada.
+
+## Composição de objetos
+
+Em projetos orientados a objetos, é comum a aplicação do conceito de [composição](https://en.wikipedia.org/wiki/Object_composition) para criação de tipos de estruturas de dados complexas.
