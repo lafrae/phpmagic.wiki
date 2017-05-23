@@ -151,5 +151,15 @@ class Carro
             ]
         ]
     ];
+
+    /**
+     * @var string
+     */
+    protected $nome;
+
+    /**
+     * @var roda
+     */
+    protected $roda;
 }
 ```
