@@ -4,7 +4,7 @@
 PhpMagic é um simples mecanismo de validação de propriedades.
 
 ## Como instalar?
-Esse pacote foi desenvolvido de modo a ser instalado por meio da ferramente de gerenciamento de dependências composer.
+Esse pacote foi desenvolvido de modo a ser instalado por meio da ferramenta de gerenciamento de dependências composer.
 
 ```
 composer require solis/phpmagic
