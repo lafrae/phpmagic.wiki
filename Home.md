@@ -32,7 +32,7 @@ $schema = [
 ];
 ```
 
-Em sequência, crie uma instancia da classe Validator e valide para uma propriedade definida no schema
+Em sequência, crie uma instancia da classe Validator e valide uma propriedade definida no schema
 
 ```
 use Solis\PhpMagic\Classes\Validator;
