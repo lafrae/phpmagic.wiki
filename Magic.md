@@ -305,4 +305,4 @@ $veiculo = Carro::make([
 ]);
 ```
 
-Ao instanciar a classe Veiculo, os dados vinculados a classe Roda devem ser fornecidos como array associativo, sendo as estradas com índices iguais aos definidos na entrada _name_ vinculado a entrada _sRoda_ no schema Veiculo. Os valores dos respectivos índices serão atribuídos a classe Roda conforme respectivo schema.
+Ao instanciar a classe Veiculo, os dados vinculados a classe Roda devem ser fornecidos como array associativo, sendo as estradas com índices iguais aos definidos na entrada _name_ vinculado a entrada _sRoda_ no schema Veiculo.
