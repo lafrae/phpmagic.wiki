@@ -204,3 +204,5 @@ object(Solis\PhpMagic\Sample\Veiculo\Carro)[2]
               ...
       protected 'marca' => string 'Pirelli' (length=7)
 ```
+
+Caso o valor a ser atribuído a uma propriedade composta for fornecido em array, a propriedade será atribuída com um array de instancias da respectiva classe, cada uma sendo atribuida com o valor fornecido na propriedade definida no schema.  
