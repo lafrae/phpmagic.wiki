@@ -80,7 +80,7 @@ class Individuo
 
 É indicado que os dados a serem atribuídos a instancia da classe sejam fornecidos no formato de um array associativo, no qual os índices devem ser identificados de acordo com as entradas "name" especificadas no schema. 
 
-Se o valor da entrada "name" for igual ao nome de uma propriedade existente na classe, o mecanismo Magic não será acionado, e o valor será atribuído diretamente a instancia criada.
+Se o valor da entrada "name" for igual ao nome de uma propriedade existente na classe, o mecanismo Magic não será acionado, e o valor será atribuído diretamente a propriedade da instancia criada.
 
 ```
 use Solis\PhpMagic\Sample\Pessoas\Individuo;
