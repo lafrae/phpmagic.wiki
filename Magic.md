@@ -109,4 +109,4 @@ Se o valor da entrada "name" for igual ao nome de uma propriedade existente na c
 
 ## Composição de objetos
 
-Em projetos orientados a objetos, é comum a aplicação do conceito de [composição](https://en.wikipedia.org/wiki/Object_composition) para criação de tipos de estruturas de dados complexas.
+Em projetos orientados a objetos, é comum a aplicação do conceito de [composição](https://en.wikipedia.org/wiki/Object_composition) de modo a combinar objetos simples e/ou tipos de dados em estruturas mais complexas.
