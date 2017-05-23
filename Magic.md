@@ -109,11 +109,14 @@ Se o valor da entrada "name" for igual ao nome de uma propriedade existente na c
 
 ## Composição de objetos
 
-### Atribuição de apenas um valor
 
 Em projetos orientados a objetos, é comum a aplicação do conceito de [composição](https://en.wikipedia.org/wiki/Object_composition) de modo a combinar objetos simples e/ou tipos de dados em estruturas mais complexas.
 
 A definição do schema prevê a atribuição de objetos a propriedades de uma classe.
+
+### Atribuição de apenas um valor
+
+Considere o exemplo de uma determinada classe Carro qual apresenta duas propriedades, $nome e $roda. A propriedade $nome é do tipo concreto string, sendo atribuída pelo comportamento padrão do Magic. 
 
 ```
 namespace Solis\PhpMagic\Sample\Veiculo;
@@ -166,9 +169,9 @@ class Carro
 }
 ```
 
-No exemplo anterior, a classe Carro apresenta duas propriedades, $nome e $roda. A propriedade $nome é do tipo concreto string, sendo atribuída pelo comportamento padrão do Magic. 
+Porém, a propriedade $roda apresenta um comportamento diferente. Esta espera como valor uma instancia da classe Roda. 
 
-A propriedade $roda apresenta um comportamento diferente. Esta espera como valor uma instancia da classe Roda. No schema, para que uma instancia de classe seja atribuída a uma propriedade é necessário que a entrada 'class' seja fornecida.
+No schema, para que uma instancia de classe seja atribuída a uma propriedade é necessário que a entrada _class_ seja fornecida.
 
 ```
 {
