@@ -45,7 +45,7 @@ O schema utilizado pelo mecanismo Magic de atribuição possuí algumas modifica
 ```
 A entrada _property_ assume o papel do nome da propriedade da respectiva classe qual receberá o valor validado conforme o tipo declarado na entrada _type_.
 
-Uma classe que declará a utilização da trait Magic deverá ter um schema vinculado a si em uma propriedade de nome $schema. 
+Uma classe que declara a utilização da trait Magic deverá ter um schema vinculado a si em uma propriedade de nome $schema. 
 
 ```
 /**
@@ -91,6 +91,8 @@ A classe deve possuir um método que utilize o princípio de factory, recebendo 
 
 ```
 /**
+* make Individuo
+*
 * @param $dados
 *
 * @return static
