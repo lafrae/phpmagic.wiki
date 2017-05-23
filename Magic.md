@@ -164,4 +164,6 @@ class Carro
 }
 ```
 
-No exemplo anterior, a classe Carro apresenta duas propriedades, $nome e $roda. A propriedade $nome é do tipo concreto string e é atribuída pelo comportamento padrão do Magic. 
+No exemplo anterior, a classe Carro apresenta duas propriedades, $nome e $roda. A propriedade $nome é do tipo concreto string, sendo atribuída pelo comportamento padrão do Magic. 
+
+A propriedade $roda apresenta um comportamento diferente. Esta espera como valor uma instancia da classe Roda. No schema, para que uma instancia de classe seja atribuída a uma propriedade é necessário que a entrada 'class' seja fornecida.
