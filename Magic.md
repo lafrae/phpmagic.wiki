@@ -249,3 +249,26 @@ object(Solis\PhpMagic\Sample\Veiculo\Carro)[2]
 ### Atribuição de grupos de valores
 
 Em cenários práticos, pode haver a necessidade de atribuir não somente um, mas _n_ valores a uma propriedade composta. 
+
+Continuando com o exemplo da classe Roda, suponhamos o cenário em que uma propriedade $polegada fosse adicionada a respectiva classe.
+
+```
+...
+class Roda {
+    ...
+    protected $schema = [
+        [
+            'name'     => 'sMarca',
+            'property' => 'marca',
+            'type'     => Types::TYPE_STRING
+        ],
+        [
+            'name'     => 'sPolegada',
+            'property' => 'polegada',
+            'type'     => Types::TYPE_FLOAT
+        ]
+    ];   
+     ...
+    protected $polegada;
+}
+```
