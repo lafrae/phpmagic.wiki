@@ -76,3 +76,28 @@ class Individuo
     protected $primeiroNome;
 }
 ```
+
+É indicado que os dados a serem atribuídos a instancia da classe sejam fornecidos no formato de um array associativo, no qual os índices devem ser identificados de acordo com as entradas "name" especificadas no schema. 
+
+```
+use Solis\PhpMagic\Sample\Pessoas\Individuo;
+
+$individuo = Individuo::make([
+    'sPrimeiroNome' => 'Rafael',
+]);
+```
+A classe deve possuir um método que utilize o princípio de factory, recebendo o array de dados como parâmetro e utilizando o método _protected attach_ para fazer a atribuição dos dados. 
+
+```
+ /**
+ * @param $dados
+ *
+ * @return static
+ */
+ public static function make($dados)
+ {
+    $individuo = new static();
+    $individuo->attach($dados);
+    return $individuo;
+ }
+```
