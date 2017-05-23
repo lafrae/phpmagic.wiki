@@ -290,3 +290,19 @@ Para atender a essa necessidade, uma modificação deve ser realizada na proprie
     }
 }
 ```
+
+Veja que agora a entrada _name_ vinculada a entrada _class_ fora devida como array, e essa recebe os valores das propriedades esperadas a serem atribuídas a classe Roda. 
+
+```
+$veiculo = Carro::make([
+    'sNome' => 'Kombi',
+    'sRoda' => [
+       [
+          'sMarca'    => 'Pirelli',
+          'sPolegada' => 15
+       ],
+    ]        
+]);
+```
+
+Ao instanciar a classe Veiculo, os dados vinculados a classe Roda devem ser fornecidos como array associativo, sendo as estradas com índices iguais aos definidos na entrada _name_ vinculado a entrada _sRoda_ no schema Veiculo. Os valores dos respectivos índices serão atribuídos a classe Roda conforme respectivo schema.
