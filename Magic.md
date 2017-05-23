@@ -272,7 +272,7 @@ class Roda {
 }
 ```
 
-O objetivo é que, ao realizar-se uma instancia da classe Veiculo, as informações relacionadas a $marca e $polegada fossem imediatamente fornecidas e atribuídas a instância da classe Roda vinculada ao mesmo.
+O objetivo é que, ao realizar-se uma instancia da classe Veiculo, as informações relacionadas a $marca e $polegada fossem imediatamente fornecidas e atribuídas a instância da classe Roda.
 
 Para atender a essa necessidade, uma modificação deve ser realizada na propriedade 'sRoda', declarada no schema da classe Carro. 
 
