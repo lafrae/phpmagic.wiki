@@ -205,4 +205,42 @@ object(Solis\PhpMagic\Sample\Veiculo\Carro)[2]
       protected 'marca' => string 'Pirelli' (length=7)
 ```
 
-Caso o valor a ser atribuído a uma propriedade composta for fornecido em array, a propriedade será atribuída com um array de instancias da respectiva classe, cada uma sendo atribuida com o valor fornecido na propriedade definida no schema.  
+Caso o valor a ser atribuído a uma propriedade composta for fornecido em array, uma array de classes será instanciado e atribuído a respectiva propriedade.
+
+```
+$veiculo = Carro::make([
+   'sNome' => 'Kombi',
+   'sRoda' => [
+       'Pirelli',
+       'Michelin',
+       'GoodYear',
+   ]
+]);
+```
+
+Como visto no exemplo anterior, caso um array de string for fornecido a propriedade _sRoda_, um array de classes será instanciado, cada uma recebendo o valor string fornecido.
+
+```
+object(Solis\PhpMagic\Sample\Veiculo\Carro)[2]
+  protected 'nome' => string 'KOMBI' (length=5)
+  protected 'roda' => 
+    array (size=3)
+      0 => 
+        object(Solis\PhpMagic\Sample\Veiculo\Roda)[3]
+          protected 'schema' => 
+            array (size=1)
+              ...
+          protected 'marca' => string 'Pirelli' (length=7)
+      1 => 
+        object(Solis\PhpMagic\Sample\Veiculo\Roda)[6]
+          protected 'schema' => 
+            array (size=1)
+              ...
+          protected 'marca' => string 'Michelin' (length=8)
+      2 => 
+        object(Solis\PhpMagic\Sample\Veiculo\Roda)[8]
+          protected 'schema' => 
+            array (size=1)
+              ...
+          protected 'marca' => string 'GoodYear' (length=8)
+```
