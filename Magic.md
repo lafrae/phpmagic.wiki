@@ -2,7 +2,7 @@
 
 Magic é um mecanismo _Helper_ de validação, formatação e atribuição automática de propriedades utilizando os métodos mágicos __set e __get nativos da linguagem php em conjunto com a implementação do ValidadorContract nativa do PhpMagic.
 
-## Como utilizar?
+## Entendo o Magic
 
 A classe Magic foi construída seguindo o conceito de [Traits](http://php.net/manual/pt_BR/language.oop5.traits.php), qual declara estruturas de código que podem ser utilizadas simultaneamente, de forma individual, por múltiplas classes.
 
@@ -89,15 +89,15 @@ $individuo = Individuo::make([
 A classe deve possuir um método que utilize o princípio de factory, recebendo o array de dados como parâmetro e utilizando o método _protected attach_ para fazer a atribuição dos dados. 
 
 ```
- /**
- * @param $dados
- *
- * @return static
- */
- public static function make($dados)
- {
-    $individuo = new static();
-    $individuo->attach($dados);
-    return $individuo;
- }
+/**
+* @param $dados
+*
+* @return static
+*/
+public static function make($dados)
+{
+   $individuo = new static();
+   $individuo->attach($dados);
+   return $individuo;
+}
 ```
