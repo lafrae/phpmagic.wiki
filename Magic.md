@@ -68,6 +68,7 @@ class Individuo
               [
                 "function" => "uppercase"
               ] 
+          ]
     ];
 
     /**
@@ -77,7 +78,7 @@ class Individuo
 }
 ```
 
-É indicado que os dados a serem atribuídos a instancia da classe sejam fornecidos no formato de um array associativo, no qual os índices devem ser identificados de acordo com as entradas "name" especificadas no schema. 
+É indicado que os dados a serem atribuídos a instancia da classe sejam fornecidos no formato de um array associativo, no qual os índices devem ser identificados de acordo com as entradas "name" especificadas no schema. As entradas "name" não devem ser iguais a nomes de propriedades existentes na classe, caso seja, o mecanismo de validação/atribuição não será utilizado e a propriedade será atribuída diretamente com o valor fornecido.
 
 ```
 use Solis\PhpMagic\Sample\Pessoas\Individuo;
