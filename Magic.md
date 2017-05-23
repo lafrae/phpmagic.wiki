@@ -110,3 +110,46 @@ Se o valor da entrada "name" for igual ao nome de uma propriedade existente na c
 ## Composição de objetos
 
 Em projetos orientados a objetos, é comum a aplicação do conceito de [composição](https://en.wikipedia.org/wiki/Object_composition) de modo a combinar objetos simples e/ou tipos de dados em estruturas mais complexas.
+
+A definição do schema prevê a atribuição de objetos a propriedades de uma classe.
+
+```
+namespace Solis\PhpMagic\Sample\Veiculo;
+
+use Solis\PhpMagic\Helpers\Magic;
+use Solis\PhpMagic\Helpers\Types;
+
+/**
+ * Class Carro
+ *
+ * @package Solis\PhpMagic\Sample\Veiculo
+ */
+class Carro
+{
+    use Magic;
+
+    /**
+     * @var array
+     */
+    protected $schema = [
+        [
+            'name'     => 'sNome',
+            'property' => 'nome',
+            'type'     => Types::TYPE_STRING,
+            'format'   => [
+                [
+                    'function' => 'uppercase'
+                ]
+            ]
+        ],
+        [
+            'name'     => 'sRoda',
+            'property' => 'roda',
+            'class'    => [
+                'class' => 'Solis\\PhpMagic\\Sample\\Veiculo\\Roda',
+                'name'  => 'sMarca'
+            ]
+        ]
+    ];
+}
+```
