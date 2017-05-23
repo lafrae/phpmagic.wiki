@@ -246,3 +246,6 @@ object(Solis\PhpMagic\Sample\Veiculo\Carro)[2]
               ...
           protected 'marca' => string 'GoodYear' (length=8)
 ```
+### Atribuição de grupos de valores
+
+Em cenários práticos, pode haver a necessidade de atribuir não somente um, mas _n_ valores a uma propriedade composta. 
