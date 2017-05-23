@@ -1,6 +1,6 @@
 # Magic
 
-Magic é um mecanismo _Helper_ de validação, formatação e atribuição automática de propriedades utilizando os métodos mágicos __set e __get nativos da linguagem php em conjunto com a implementação do ValidadorContract nativa do PhpMagic.
+Magic é um mecanismo _Helper_ de validação, formatação e atribuição automática de propriedades utilizando os métodos [mágicos](http://php.net/manual/pt_BR/language.oop5.magic.php) __set e __get nativos da linguagem php em conjunto com a implementação do ValidadorContract nativa do PhpMagic.
 
 ## Entendendo a Magia
 
