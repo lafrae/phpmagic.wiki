@@ -181,6 +181,27 @@ No schema, para que uma instancia de classe seja atribuída a uma propriedade é
 
 A entrada _class_ representa o nome completo da classe a ser instanciada. Os dados referentes a entrada devem ser fornecidos no formato de array associativo, qual será utilizado como argumento para o método fábrica da classe Roda.
 
+```
+...
+class Roda {
+    ...
+    protected $schema = [
+        [
+            'name'     => 'sMarca',
+            'property' => 'marca',
+            'type'     => Types::TYPE_STRING
+        ],
+        [
+            'name'     => 'sPolegada',
+            'property' => 'polegada',
+            'type'     => Types::TYPE_FLOAT
+        ]
+    ];   
+     ...
+    protected $polegada;
+}
+```
+
 Ao realizar a instancia da classe Veículo, segundo a especificação do schema, devem ser fornecidos as propriedades _sNome_ e _sRoda_.
 
 ```
@@ -252,63 +273,3 @@ object(Solis\PhpMagic\Sample\Veiculo\Carro)[2]
               ...
           protected 'marca' => string 'GoodYear' (length=8)
 ```
-### Atribuição de grupos de valores
-
-Em cenários práticos, pode haver a necessidade de atribuir não somente um, mas _n_ valores a uma propriedade composta. 
-
-Continuando com o exemplo da classe Roda, suponhamos o cenário em que uma propriedade $polegada fosse adicionada a respectiva classe.
-
-```
-...
-class Roda {
-    ...
-    protected $schema = [
-        [
-            'name'     => 'sMarca',
-            'property' => 'marca',
-            'type'     => Types::TYPE_STRING
-        ],
-        [
-            'name'     => 'sPolegada',
-            'property' => 'polegada',
-            'type'     => Types::TYPE_FLOAT
-        ]
-    ];   
-     ...
-    protected $polegada;
-}
-```
-
-O objetivo é que, ao realizar-se uma instancia da classe Veiculo, as informações relacionadas a $marca e $polegada fossem imediatamente fornecidas e atribuídas a instância da classe Roda.
-
-Para atender a essa necessidade, uma modificação deve ser realizada na propriedade 'sRoda', declarada no schema da classe Carro. 
-
-```
-{
-    'name'     : 'sRoda',
-    'property' : 'roda',
-    'class'    : {
-       'class' : 'Solis\\PhpMagic\\Sample\\Veiculo\\Roda',
-       'name'  : {
-          'sMarca',
-          'sPolegada'
-       }
-    }
-}
-```
-
-Veja que agora a entrada _name_ vinculada a entrada _class_ fora devida como array, e essa recebe os valores das propriedades esperadas a serem atribuídas a classe Roda. 
-
-```
-$veiculo = Carro::make([
-    'sNome' => 'Kombi',
-    'sRoda' => [
-       [
-          'sMarca'    => 'Pirelli',
-          'sPolegada' => 15
-       ],
-    ]        
-]);
-```
-
-Ao instanciar a classe Veiculo, os dados vinculados a classe Roda devem ser fornecidos como array associativo, sendo as estradas com índices iguais aos definidos na entrada _name_ vinculado a entrada _sRoda_ no schema Veiculo.
