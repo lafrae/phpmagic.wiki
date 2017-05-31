@@ -25,8 +25,13 @@ $schema = [
         'property' => 'firstName',
         'type'     => Types::TYPE_STRING,
         'format'   => [
-            'uppercase', 
-            'size' => 15
+            [
+                'function' => 'uppercase'
+            ],
+            [
+                'function' => 'size',
+                'params'   => 15
+            ]
         ]
     ]
 ];
