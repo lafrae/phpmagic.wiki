@@ -174,20 +174,21 @@ No schema, para que uma instancia de classe seja atribuída a uma propriedade é
     'name'     : 'sRoda',
     'property' : 'roda',
     'class'    : {
-       'class' : 'Solis\\PhpMagic\\Sample\\Veiculo\\Roda',
-       'name'  : 'sMarca'
+       'class' : 'Solis\\PhpMagic\\Sample\\Veiculo\\Roda'
     }
 }
 ```
 
-A entrada class apresenta dois valores: _class_ representando o nome completo da classe a ser instanciada, e _name_ indicando a propriedade que será atribuída na classe instanciada com o valor fornecido. 
+A entrada _class_ representa o nome completo da classe a ser instanciada. Os dados referentes a entrada devem ser fornecidos no formato de array associativo, qual será utilizado como argumento para o método fábrica da classe Roda.
 
 Ao realizar a instancia da classe Veículo, segundo a especificação do schema, devem ser fornecidos as propriedades _sNome_ e _sRoda_.
 
 ```
 $veiculo = Carro::make([
    'sNome' => 'Kombi',
-   'sRoda' => 'Pirelli',
+   'sRoda' => [
+      'sMarca' => 'Pirelli',
+   ]
 ]);
 ```
 
@@ -212,9 +213,15 @@ Caso o valor a ser atribuído a uma propriedade composta for fornecido em array,
 $veiculo = Carro::make([
    'sNome' => 'Kombi',
    'sRoda' => [
-       'Pirelli',
-       'Michelin',
-       'GoodYear',
+       [
+         'sMarca' => 'Pirelli'
+       ],
+       [
+         'sMarca' => 'Michelim'
+       ],
+       [
+         'sMarca' => 'GoodYear'
+       ]
    ]
 ]);
 ```
@@ -237,7 +244,7 @@ object(Solis\PhpMagic\Sample\Veiculo\Carro)[2]
           protected 'schema' => 
             array (size=1)
               ...
-          protected 'marca' => string 'Michelin' (length=8)
+          protected 'marca' => string 'Michelim' (length=8)
       2 => 
         object(Solis\PhpMagic\Sample\Veiculo\Roda)[8]
           protected 'schema' => 
