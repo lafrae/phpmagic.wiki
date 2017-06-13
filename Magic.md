@@ -33,14 +33,13 @@ O schema utilizado pelo mecanismo Magic de atribuição possuí algumas modifica
 
 ```
 {
-   "name": "sPrimeiroNome",
-   "property": "primeiroNome",
-   "type": "string",
-   "format" : [
-       {
-         "function" : "uppercase"
-       } 
-    ]
+  "properties" : [
+     {
+         "alias" : "sPrimeiroNome",
+         "property": "primeiroNome",
+         "type": "string" 
+     }
+  ]
 }
 ```
 A entrada _property_ assume o papel do nome da propriedade da respectiva classe qual receberá o valor validado conforme o tipo declarado na entrada _type_.
@@ -61,14 +60,11 @@ class Individuo
      * @var array
      */
     protected $schema = [     
-         "name"     => "sPrimeiroNome",
-         "property" => "primeiroNome",
-         "type"     => "string",
-         "format"   => [
-              [
-                "function" => "uppercase"
-              ] 
-          ]
+         "properties" => [
+            "alias"     => "sPrimeiroNome",
+            "property" => "primeiroNome",
+            "type"     => "string",
+         ],
     ];
 
     /**
@@ -78,7 +74,7 @@ class Individuo
 }
 ```
 
-É indicado que os dados a serem atribuídos a instancia da classe sejam fornecidos no formato de um array associativo, no qual os índices devem ser identificados de acordo com as entradas "name" especificadas no schema. 
+É indicado que os dados a serem atribuídos a instancia da classe sejam fornecidos no formato de um array associativo, no qual os índices devem ser identificados de acordo com as entradas _alias_ especificadas no schema. 
 
 ```
 use Solis\PhpMagic\Sample\Pessoas\Individuo;
@@ -105,10 +101,9 @@ public static function make($dados)
 }
 ```
 
-Se o valor da entrada "name" for igual ao nome de uma propriedade existente na classe, o mecanismo Magic não será acionado, e o valor será atribuído diretamente a propriedade da instancia criada.
+Se o valor da entrada "alias" for igual ao nome de uma propriedade existente na classe, o mecanismo Magic não será acionado, e o valor será atribuído diretamente a propriedade da instancia criada.
 
 ## Composição de objetos
-
 
 Em projetos orientados a objetos, é comum a aplicação do conceito de [composição](https://en.wikipedia.org/wiki/Object_composition) de modo a combinar objetos simples e/ou tipos de dados em estruturas mais complexas.
 
@@ -137,20 +132,22 @@ class Carro
      * @var array
      */
     protected $schema = [
-        [
-            'name'     => 'sNome',
-            'property' => 'nome',
-            'type'     => Types::TYPE_STRING,
-            'format'   => [
-                [
-                    'function' => 'uppercase'
-                ]
+        "properties" => [
+            [
+              'alias'     => 'sNome',
+              'property' => 'nome',
+              'type'     => Types::TYPE_STRING,
+              'format'   => [
+                  [
+                      'function' => 'uppercase'
+                  ]
+              ]
+            ],
+            [
+              'alias'     => 'sRoda',
+              'property' => 'roda'
             ]
-        ],
-        [
-            'name'     => 'sRoda',
-            'property' => 'roda'
-        ]
+        ]        
     ];
 
     /**
@@ -167,14 +164,14 @@ class Carro
 
 Porém, a propriedade $roda apresenta um comportamento diferente. Esta espera como valor uma instancia da classe Roda. 
 
-No schema, para que uma instancia de classe seja atribuída a uma propriedade é necessário que a entrada _class_ seja fornecida.
+No schema, para que uma instancia de classe seja atribuída a uma propriedade é necessário que a entrada _object_ seja fornecida.
 
 ```
 {
     'name'     : 'sRoda',
     'property' : 'roda',
-    'class'    : {
-       'class' : 'Solis\\PhpMagic\\Sample\\Veiculo\\Roda'
+    'object'    : {
+       'class' : 'Solis\\PhpMagic\\Sample\\Veiculo\\Classes\\Roda'
     }
 }
 ```
@@ -186,16 +183,18 @@ A entrada _class_ representa o nome completo da classe a ser instanciada. Os dad
 class Roda {
     ...
     protected $schema = [
-        [
-            'name'     => 'sMarca',
-            'property' => 'marca',
-            'type'     => Types::TYPE_STRING
-        ],
-        [
-            'name'     => 'sPolegada',
-            'property' => 'polegada',
-            'type'     => Types::TYPE_FLOAT
-        ]
+        "properties" => [
+           [
+              'alias'     => 'sMarca',
+              'property' => 'marca',
+              'type'     => Types::TYPE_STRING
+           ],
+           [
+              'alias'     => 'sPolegada',
+              'property' => 'polegada',
+              'type'     => Types::TYPE_FLOAT
+           ]
+        ]        
     ];   
      ...
     protected $polegada;
