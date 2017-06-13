@@ -14,41 +14,44 @@ composer require solis/phpmagic
 Primeiramente é necessário definir um schema, representando as propriedades e seus respectivos tipo/formatações formatos. 
 
 ```
-$schema = [
-    [
-        'name'     => 'iCode',  
-        'property' => 'code',
-        'type'     => Types::TYPE_INT,
-    ],
-    [
-        'name'     => 'sFirstName'
-        'property' => 'firstName',
-        'type'     => Types::TYPE_STRING,
-        'format'   => [
-            [
-                'function' => 'uppercase'
-            ],
-            [
-                'function' => 'size',
-                'params'   => 15
-            ]
-        ]
-    ]
-];
+{
+    "properties": [
+        {
+          "alias": "sNome",
+          "property": "nome",
+          "type": "string"
+        },
+        {
+          "alias": "iCodigoIbge",
+          "property": "codigoIbge",
+          "type": "int"
+        }
+     ]
+}
 ```
 
-Em sequência, crie uma instancia da classe Validator e valide uma propriedade definida no schema
+O schema é uma representação em Json  de uma determinada class, e é criado pela class PhpSchema\Schema
+
+```
+Solis\PhpSchema\Classes\Schema;
+
+$schema = Schema::make(
+    file_get_contents("/path/to/schema.json")
+);
+```
+
+É possível utilizar o mecanismo de validação para validar uma determinada propriedade contra um schema.
 
 ```
 use Solis\PhpMagic\Classes\Validator;
 
 try {
 
-  $value = Validator::make($schema)->validate('firstName', 'Individuo');
+  $value = Validator::make($schema)->validate($property, $value);
 
 } catch(\InvalidArgumentException $exception){
   $exception->getMessage();  
 }
 ```
 
-O Validator será responsável por validar e retornar o valor de acordo com o especificado no schema, lançando uma exceção casso o valor for inválido.
+O mecanismo valida e retorna o valor como especificado no schema, lançando uma TException caso for inválido.
